@@ -1421,10 +1421,12 @@ a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
   .practice-item { display:grid; grid-template-rows:subgrid; grid-row:span 3; min-height:0; align-items:start; }
   .practice-item h3 { min-height:0; }
 }
-/* Consistent portrait canvases retain the actual, coloured photographs. */
-.portrait { height:auto; aspect-ratio:4/5; border:10px solid #e8e7df; background:#e8e7df; }
-.portrait img { object-fit:cover; object-position:50% 25%; }
+/* Theme-toned portraits reveal their original colour on hover. */
+.portrait { width:100%; height:auto; aspect-ratio:4/5; max-height:400px; border:6px solid #e8e7df; background:#e8e7df; }
+.portrait img { object-fit:cover; object-position:50% 10%; filter:url(#client-brand-tone); transition:filter .3s ease; }
+@media(hover:hover) { .portraits article:hover .portrait img { filter:none; } }
 .portraits article:nth-child(2) .portrait img { object-position:50% 18%; }
+@media(max-width:520px) { .portrait { max-height:360px; } }
 #consultation-form { scroll-margin-top:20px; }
 .contact .button:disabled { cursor:wait; opacity:.7; }
 .form-honeypot { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
