@@ -1,0 +1,56 @@
+{
+  "httpStatus": 200,
+  "title": "Sanjeev Chopra & Associates | Lawyers in Delhi",
+  "description": "Sanjeev Chopra & Associates provides legal advice, transactional support and litigation services in Delhi and across India. Offices in Dwarka and Karkardooma.",
+  "descriptionLength": 158,
+  "canonical": "https://www.advocatesanjeevchopra.com",
+  "robots": "index, follow",
+  "googlebot": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+  "xRobotsTag": null,
+  "h1Count": 1,
+  "lang": "en-IN",
+  "missingAnchorTargets": [],
+  "imagesMissingAlt": 0,
+  "structuredData": [
+    "LegalService",
+    "LegalService",
+    "WebSite",
+    "WebPage"
+  ],
+  "social": {
+    "og": "https://www.advocatesanjeevchopra.com/images/social-preview.png",
+    "twitter": "summary_large_image"
+  },
+  "endpoints": {
+    "/robots.txt": {
+      "status": 200,
+      "type": "text/plain",
+      "body": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://www.advocatesanjeevchopra.com/sitemap.xml\n"
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "type": "application/xml",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>https://www.advocatesanjeevchopra.com/</loc>\n</url>\n</urlset>\n"
+    },
+    "/images/social-preview.png": {
+      "status": 200,
+      "type": "image/png"
+    },
+    "/icon.svg": {
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    "/favicon.ico": {
+      "status": 200,
+      "type": "image/x-icon"
+    },
+    "/nonexistent-seo-check-page": {
+      "status": 404,
+      "type": "text/html; charset=utf-8"
+    }
+  },
+  "socialImageDimensions": {
+    "width": 1200,
+    "height": 630
+  }
+}

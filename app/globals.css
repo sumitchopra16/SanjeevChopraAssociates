@@ -401,7 +401,7 @@ h1 em {
 }
 .practice-grid {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4,minmax(0,1fr));
   border-top: 1px solid #38505a;
   border-left: 1px solid #38505a
 }
@@ -410,7 +410,7 @@ h1 em {
   border-right: 1px solid #38505a;
   border-bottom: 1px solid #38505a;
   padding: 30px 24px 35px;
-  min-height: 177px;
+  min-height: 280px;
   transition: background .2s
 }
 .practice-item:hover {
@@ -420,17 +420,18 @@ h1 em {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 33px;
+  margin-bottom: 22px;
   color: #ccb28a
 }
 .practice-item h3 {
-  font-size: 16px;
-  padding-right: 20px
+  font-size: 18px;
+  min-height: 2.8em;
+  margin-bottom: 12px
 }
 .practice-arrow {
   position: absolute;
   right: 20px;
-  bottom: 35px;
+  top: 32px;
   color: #cbb58f
 }
 .approach {
@@ -754,6 +755,9 @@ footer {
 }
 }
 @media(max-width:1100px) {
+.practice-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr))
+}
 nav {
   gap: 17px
 }
@@ -997,21 +1001,6 @@ h1 {
 .section-heading>p {
   margin-top: 23px;
   max-width: none
-}
-.practice-item {
-  padding: 24px 18px;
-  min-height: 155px
-}
-.practice-item h3 {
-  font-size: 14px
-}
-.practice-arrow {
-  bottom: 24px;
-  right: 14px;
-  width: 17px
-}
-.practice-item>div {
-  margin-bottom: 26px
 }
 .portraits {
   grid-template-columns: 1fr;
@@ -1426,12 +1415,12 @@ nav[aria-label="Main navigation"] a, .button, .text-link,
 a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
   letter-spacing: .045em;
 }
-/* Service cards explain the scope before visitors enquire. */
-.practice-item { min-height:260px; padding-bottom:38px; }
-.practice-item>div { margin-bottom:22px; }
-.practice-item h3 { font-size:18px; margin-bottom:12px; }
-.practice-description { font-size:16px; line-height:1.7; color:#bac8cc; padding-right:5px; }
-.practice-arrow { top:32px; bottom:auto; }
+/* Equal heading space keeps service descriptions on the same baseline. */
+.practice-description { font-size:16px; line-height:1.75; color:#bac8cc; text-align:left; }
+@supports(grid-template-rows:subgrid) {
+  .practice-item { display:grid; grid-template-rows:subgrid; grid-row:span 3; min-height:0; align-items:start; }
+  .practice-item h3 { min-height:0; }
+}
 /* Consistent portrait canvases retain the actual, coloured photographs. */
 .portrait { height:auto; aspect-ratio:4/5; border:10px solid #e8e7df; background:#e8e7df; }
 .portrait img { object-fit:cover; object-position:50% 25%; }
@@ -1446,7 +1435,6 @@ a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
 .reveal-pending,.reveal-visible { transition:opacity .65s cubic-bezier(.2,.7,.25,1),transform .65s cubic-bezier(.2,.7,.25,1); }
 .reveal-pending { opacity:0; transform:translateY(14px); }
 .reveal-visible { opacity:1; transform:none; }
-@media(max-width:520px) { .practice-item{padding:22px 17px 28px;min-height:290px}.practice-item h3{font-size:17px}.practice-description{font-size:15px;line-height:1.7}.practice-arrow{right:17px;top:25px}.portrait{height:auto;aspect-ratio:4/5} }
 @media(prefers-reduced-motion:reduce) { .reveal-pending,.reveal-visible{opacity:1;transform:none;transition:none!important} }
 .form-fallback{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}.form-fallback a{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#765d38;text-decoration:underline;text-underline-offset:4px}
 .skip-link{position:fixed;top:12px;left:16px;padding:12px 18px;background:#f7f5ee;color:#152b35;border:2px solid #987a4e;z-index:100;transform:translateY(-200%);font-size:16px}.skip-link:focus{transform:none}#main-content:focus:not(:focus-visible){outline:none}
@@ -1483,3 +1471,81 @@ a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
 @media(max-width:800px) { .approach{grid-template-columns:1fr;gap:38px}.approach-list .approach-strength{min-height:210px}.approach .methodology-panel{max-width:none}.approach .approach-introduction{max-width:none} }
 @media(max-width:520px) { .approach .methodology-panel{padding:25px 22px}.methodology-panel .methodology-heading h3{font-size:18px}.methodology-panel>p,.approach .approach-introduction{font-size:16px}.approach-list{grid-template-columns:1fr}.approach-list .approach-strength{display:flex;gap:18px;align-items:flex-start;min-height:0;padding:24px 20px}.approach-strength .strength-icon{flex-shrink:0;margin:0}.approach-strength h3{font-size:18px}.approach-list .approach-strength:last-child{min-height:0;gap:18px;padding:24px 20px;align-items:flex-start}.strengths-intro{font-size:14px;line-height:1.7;letter-spacing:.065em} }
 .approach .approach-strengths>.strengths-intro{font-size:14px;line-height:1.7}
+
+/* Reading rhythm and resilient columns at intermediate screen sizes. */
+.section-intro, .about-copy, .section-heading>div, .approach-story,
+.approach-strengths, .contact-details, .consultation-form, .footer-main>div {
+  min-width:0;
+}
+.section-heading>div { flex:1; }
+.section-heading>p { flex:0 1 365px; }
+.about-copy, .section-heading>p, .practice-description, .approach-introduction,
+.about-values p, .methodology-panel>p { text-wrap:pretty; }
+.about-values h3 { min-height:2.8em; margin-top:0; }
+.approach-strength:not(:last-child) h3 { min-height:3em; }
+.person { gap:12px; align-items:baseline; }
+.person>span, .initials, .contact-line>svg, .india-note>svg { flex-shrink:0; }
+.team-roster h3 { font-size:16px; line-height:1.5; }
+.team-roster p { font-size:14px; line-height:1.6; margin-top:3px; }
+.contact-line>div { min-width:0; }
+.contact-line a { font-size:16px; line-height:1.75; }
+.offices h4 { font-size:16px; }
+.contact form { align-self:start; }
+.contact textarea { min-height:128px; }
+.contact input, .contact select, .contact textarea { line-height:1.6; }
+.contact input, .contact select { min-height:48px; }
+.contact input:focus-visible, .contact select:focus-visible, .contact textarea:focus-visible {
+  outline-offset:3px;
+}
+.button { min-height:48px; line-height:1.5; text-align:center; }
+.button svg { flex-shrink:0; }
+.menu-toggle { width:44px; height:44px; padding:10px; flex-shrink:0; color:var(--ink); }
+.dialog-close { width:44px; height:44px; display:grid; place-items:center; }
+
+@media(max-width:1100px) {
+  .practice-item { min-height:0; }
+  .form-row { grid-template-columns:1fr; gap:0; }
+}
+@media(min-width:801px) and (max-width:1100px) {
+  .approach-strength:not(:last-child) h3 { min-height:4.5em; }
+  .contact { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
+  .contact form { padding:28px; }
+  .offices { grid-template-columns:1fr; gap:24px; }
+}
+@media(max-width:800px) {
+  html { scroll-padding-top:96px; }
+  .person { flex-direction:column; align-items:flex-start; gap:4px; }
+  .person h3 { min-height:2.8em; }
+  nav.open { gap:4px; max-height:calc(100dvh - 80px); overflow-y:auto; overscroll-behavior:contain; }
+  nav[aria-label="Main navigation"] a { width:100%; min-height:44px; display:flex; align-items:center; }
+  nav[aria-label="Main navigation"] a:not(.nav-contact)::after { right:auto; width:28px; }
+  nav[aria-label="Main navigation"] .nav-contact { margin:12px 0 0; justify-content:space-between; }
+}
+@media(max-width:600px) {
+  .about { grid-template-columns:1fr; gap:28px; }
+  .about-values { grid-template-columns:1fr; gap:25px; }
+  .section-heading { display:block; margin-bottom:32px; }
+  .section-heading>p { max-width:none; margin-top:22px; }
+  .practice-grid { grid-template-columns:minmax(0,1fr); }
+  .practice-item { display:grid; grid-template-columns:27px minmax(0,1fr); grid-template-rows:auto auto; grid-row:auto; column-gap:16px; padding:26px 22px; }
+  .practice-item>div { grid-row:1/3; align-self:start; margin:0; }
+  .practice-item h3 { grid-column:2; min-height:0; margin:0 24px 10px 0; font-size:18px; }
+  .practice-description { grid-column:2; font-size:16px; }
+  .practice-arrow { top:29px; right:18px; width:18px; }
+  .about-values h3 { min-height:0; font-size:18px; }
+  .offices { grid-template-columns:1fr; gap:24px; }
+  .contact-line a, .offices a, .footer-column li>a, .footer-utility>a, .footer-utility>button {
+    display:flex; align-items:center; min-height:44px;
+  }
+  .contact-line a[href^="mailto:"] { display:block; padding:8px 0; }
+  .footer-column ul { gap:2px; }
+  .footer-utility { flex-wrap:wrap; gap:12px 24px; }
+}
+@media(max-width:520px) {
+  h1 { font-size:clamp(38px,12vw,60px); }
+  .person { flex-direction:row; align-items:baseline; gap:12px; }
+  .person h3 { min-height:0; }
+  .approach-strength:not(:last-child) h3 { min-height:0; }
+  .hero .button { max-width:100%; }
+  .india-note>span:last-child { margin-left:31px; width:auto; flex:1 0 calc(100% - 31px); }
+}
