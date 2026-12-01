@@ -1549,3 +1549,53 @@ a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
   .hero .button { max-width:100%; }
   .india-note>span:last-child { margin-left:31px; width:auto; flex:1 0 calc(100% - 31px); }
 }
+
+/* About: a signature panel paired with an editorial introduction. */
+.about { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; align-items:stretch; }
+.about-identity { position:relative; display:flex; flex-direction:column; padding:42px; background:var(--navy); color:var(--ivory); min-width:0; overflow:hidden; }
+.about-identity::before { content:''; position:absolute; top:0; left:42px; width:56px; height:3px; background:var(--gold); }
+.about-identity .eyebrow { color:#d0b68c; margin-bottom:26px; }
+.about-identity h2 { font-size:clamp(36px,3.3vw,48px); line-height:1.16; }
+.about-identity h2 em { color:#d0b68c; }
+.about-monogram { flex:1; display:flex; align-items:center; justify-content:flex-start; padding:32px 0; min-height:180px; color:#c9ae84; }
+.about-monogram svg { width:160px; height:auto; opacity:.45; }
+.about-identity .india-note { display:grid; grid-template-columns:20px minmax(0,1fr); gap:10px 12px; padding-top:24px; border-color:#48606a; font-size:16px; line-height:1.6; }
+.about-identity .india-note>svg { margin-top:4px; color:#d0b68c; }
+.about-identity .india-note>span:last-child { grid-column:2; width:auto; margin:0; color:#b9c8cd; font-size:14px; line-height:1.7; }
+.about-editorial { min-width:0; padding:8px 0; }
+.about-editorial .about-copy .lead { font:400 25px/1.55 Georgia,'Times New Roman',serif; color:var(--ink); margin-bottom:22px; letter-spacing:-.01em; }
+.about-editorial .about-copy>p+p { font-size:16px; line-height:1.8; margin-bottom:22px; }
+.about-editorial .text-link { min-height:44px; padding-bottom:7px; font-size:14px; }
+.about-editorial .about-values { display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; border-top:1px solid var(--line); }
+.about-editorial .about-values article { display:grid; grid-template-columns:44px minmax(0,1fr); gap:20px; align-items:start; border-top:0; border-bottom:1px solid var(--line); padding:24px 0; }
+.about-value-icon { display:grid; place-items:center; width:44px; height:44px; border:1px solid #d9d6ca; color:#886d46; }
+.about-editorial .about-values h3 { min-height:0; margin:0 0 7px; font-size:18px; line-height:1.45; }
+.about-editorial .about-values p { font-size:16px; line-height:1.75; }
+@media(max-width:1100px) {
+  .about { gap:36px; }
+  .about-identity { padding:32px; }
+  .about-identity::before { left:32px; }
+  .about-editorial .about-copy .lead { font-size:23px; }
+}
+@media(max-width:800px) {
+  .about { grid-template-columns:minmax(0,1fr); gap:36px; }
+  .about-identity { display:grid; grid-template-columns:minmax(0,1fr) 140px; gap:28px; }
+  .about-identity h2 { font-size:40px; }
+  .about-monogram { padding:0; min-height:0; }
+  .about-monogram svg { width:140px; }
+  .about-identity .india-note { grid-column:1/-1; }
+  .about-editorial { padding:0; }
+}
+@media(max-width:520px) {
+  .about { gap:30px; }
+  .about-identity { display:flex; padding:30px 24px; gap:0; }
+  .about-identity::before { left:24px; }
+  .about-identity h2 { font-size:clamp(30px,9vw,36px); }
+  .about-identity .eyebrow { margin-bottom:20px; }
+  .about-monogram { display:none; }
+  .about-identity .india-note { margin-top:30px; padding-top:22px; }
+  .about-editorial .about-copy .lead { font-size:22px; line-height:1.6; }
+  .about-editorial .about-values { margin-top:26px; }
+  .about-editorial .about-values article { grid-template-columns:36px minmax(0,1fr); gap:15px; padding:24px 0; }
+  .about-value-icon { width:36px; height:40px; border:0; place-items:start; padding-top:2px; }
+}
