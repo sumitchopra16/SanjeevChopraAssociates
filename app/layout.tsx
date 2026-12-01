@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   robots: { index: !noIndex, follow: true, googleBot: { index: !noIndex, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   openGraph: {
     type: 'website', locale: 'en_IN', siteName, title: siteTitle, description: siteDescription, url: '/',
-    images: [{ url: '/images/social-preview.png', width: 1200, height: 630, alt: `${siteName} — Strategic Legal Counsel in Delhi` }],
+    images: [{ url: '/images/social-preview-v2.png', width: 1200, height: 630, type: 'image/png', alt: `${siteName} — Every client. Every matter. Matters.` }],
   },
-  twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription, images: ['/images/social-preview.png'] },
+  twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription, images: ['/images/social-preview-v2.png'] },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
