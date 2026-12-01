@@ -13,7 +13,7 @@ function load(file, dependencies = {}) {
   return exports;
 }
 const schema = load('lib/contact.ts');
-const valid = { name: 'Test Visitor', phone: '+91 9000000000', email: 'visitor@example.com', practice: 'Banking & Finance', description: 'A fictional test enquiry for validation.', website: '' };
+const valid = { name: 'Test Visitor', phone: '+91 9000000000', email: 'visitor@example.com', practice: 'Banking & Finance', description: 'A fictional test enquiry for validation.', contact_reference: '' };
 const request = (body, origin = 'https://example.com') => new Request('https://example.com/api/contact', {
   method: 'POST', headers: { 'Content-Type': 'application/json', origin }, body: typeof body === 'string' ? body : JSON.stringify(body),
 });
@@ -47,11 +47,33 @@ test('delivery failure is not reported as success', async () => {
 test('foreign origins and bot submissions never invoke mail', async () => {
   let calls = 0; const api = route(true, async () => calls++);
   assert.equal((await api.POST(request(valid, 'https://other.example'))).status, 403);
-  assert.equal((await api.POST(request({ ...valid, website: 'spam' }))).status, 400);
+  assert.equal((await api.POST(request({ ...valid, contact_reference: 'spam' }))).status, 400);
   assert.equal(calls, 0);
 });
 test('malformed and oversized payloads are rejected', async () => {
   const api = route(false);
   assert.equal((await api.POST(request('{broken'))).status, 400);
   assert.equal((await api.POST(request('x'.repeat(17000)))).status, 413);
+});
+
+test('legacy website autofill does not reject an otherwise valid enquiry', async () => {
+  let calls = 0;
+  const response = await route(true, async () => calls++).POST(request({ ...valid, website: 'https://autofilled.example' }));
+  assert.equal(response.status, 200);
+  assert.equal(calls, 1);
+});
+
+test('payload excludes legacy and extension autofill fields but retains the spam trap', () => {
+  const { buildContactPayload } = load('lib/contact-payload.ts');
+  const data = new FormData();
+  for (const [key, value] of Object.entries({ ...valid, website: 'autofilled.example', unexpected: 'extension value', contact_reference: 'bot input' })) data.set(key, value);
+  const payload = buildContactPayload(data);
+  assert.equal(payload.website, undefined);
+  assert.equal(payload.unexpected, undefined);
+  assert.equal(payload.contact_reference, 'bot input');
+  assert.equal(payload.description, valid.description);
+});
+
+test('whitespace in the hidden field does not block a genuine enquiry', async () => {
+  assert.equal((await route(true).POST(request({ ...valid, contact_reference: '   ' }))).status, 200);
 });

@@ -23,8 +23,8 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return Response.json({ message: parsed.error.issues[0].message }, { status: 400 });
   }
-  if (parsed.data.website) {
-    return Response.json({ message: 'Please leave the website field empty.' }, { status: 400 });
+  if (parsed.data.contact_reference) {
+    return Response.json({ message: 'We could not process this enquiry. Please refresh the page and try again.' }, { status: 400 });
   }
   if (!mailIsConfigured()) {
     return Response.json({ message: 'Online enquiries are temporarily unavailable. Please call +91 9711142200 or email info@advocatesanjeevchopra.com.' }, { status: 503 });

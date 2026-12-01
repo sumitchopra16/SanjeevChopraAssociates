@@ -470,19 +470,12 @@ h1 em {
   border-bottom: 1px solid #d1d5cd;
   padding: 24px 0
 }
-.approach-list article:first-child {
-  padding-top: 0
-}
 .approach-list h3 {
   font-size: 17px
 }
 .approach-list p {
   font-size: 16px;
   margin-top: 5px
-}
-.approach-list svg {
-  margin-left: auto;
-  color: #917b58
 }
 .portraits {
   display: grid;
@@ -1369,9 +1362,6 @@ footer.site-footer { padding:64px 6% 24px; }
 .footer-column a:hover { text-decoration:underline; text-underline-offset:4px; }
 .footer-email { display:block; overflow-wrap:anywhere; }
 .footer-phones { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:11px; }
-.footer-contact address { font-style:normal; margin-top:25px; display:grid; gap:21px; }
-.footer-contact h4 { font-size:14px; color:#f4efe4; font-weight:500; margin:0 0 5px; }
-.footer-contact p { font-size:14px; color:#b5c3c8; line-height:1.8; }
 .site-footer .footer-bottom { display:flex; flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:22px; padding-top:24px; border-top:1px solid #344851; }
 .footer-copyright { color:#aebfc4; font-size:14px; line-height:1.8; }
 .footer-utility { display:flex; align-items:center; gap:24px; font-size:14px; color:#c4d0d3; }
@@ -1459,3 +1449,37 @@ a[href="mailto:info@advocatesanjeevchopra.com"], .email-address {
 @media(max-width:520px) { .practice-item{padding:22px 17px 28px;min-height:290px}.practice-item h3{font-size:17px}.practice-description{font-size:15px;line-height:1.7}.practice-arrow{right:17px;top:25px}.portrait{height:auto;aspect-ratio:4/5} }
 @media(prefers-reduced-motion:reduce) { .reveal-pending,.reveal-visible{opacity:1;transform:none;transition:none!important} }
 .form-fallback{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}.form-fallback a{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#765d38;text-decoration:underline;text-underline-offset:4px}
+.skip-link{position:fixed;top:12px;left:16px;padding:12px 18px;background:#f7f5ee;color:#152b35;border:2px solid #987a4e;z-index:100;transform:translateY(-200%);font-size:16px}.skip-link:focus{transform:none}#main-content:focus:not(:focus-visible){outline:none}
+
+/* Widen only the monogram frame; keep the SC letterforms at their existing scale. */
+.brand-symbol, .site-footer .brand-symbol { width:67.2px; height:56px; }
+.disclaimer-symbol { width:79.2px; height:66px; }
+.art-seal>svg { width:60px; height:50px; }
+@media(max-width:520px) {
+  .brand-symbol { width:58.8px; height:49px; }
+  .site-footer .brand-symbol { width:62.4px; height:52px; }
+}
+/* Approach: a distinct methodology panel and five complementary strengths. */
+.approach { align-items:start; grid-template-columns:1fr 1.05fr; gap:72px; background:#efefe7; }
+.approach-story>h2 { margin-bottom:25px; }
+.approach .approach-introduction { font-size:17px; line-height:1.85; max-width:53ch; color:#56666b; }
+.approach .methodology-panel { display:block; margin-top:30px; padding:30px; border:0; border-left:3px solid #b99c70; background:#152b35; color:#f7f5ee; }
+.methodology-heading { display:flex; gap:15px; align-items:center; margin-bottom:20px; }
+.methodology-icon { display:grid; place-items:center; width:44px; height:44px; border:1px solid #657070; color:#dbc198; flex-shrink:0; }
+.methodology-panel .methodology-heading h3 { font-size:19px; margin:0; color:#f7f5ee; }
+.methodology-panel .methodology-heading svg { color:#dbc198; }
+.methodology-panel>p { font-size:17px; line-height:1.85; color:#d2dcdd; }
+.methodology-signoff { display:block; margin-top:23px; padding-top:18px; border-top:1px solid #40515a; font-size:14px; letter-spacing:.015em; color:#d7bd95; }
+.strengths-intro { margin:4px 0 24px; font-size:14px; letter-spacing:.08em; font-weight:600; color:#746044; }
+.approach-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid #d5d9d0; border-left:1px solid #d5d9d0; }
+.approach-list .approach-strength { display:block; margin:0; padding:27px 24px; min-height:216px; border:0; border-right:1px solid #d5d9d0; border-bottom:1px solid #d5d9d0; background:#f7f6ef; }
+.approach-strength .strength-icon { display:grid; place-items:center; width:42px; height:42px; margin-bottom:20px; background:#eae7db; color:#8d744d; }
+.approach-strength h3 { font-size:18px; line-height:1.5; color:#20343c; margin:0 0 10px; }
+.approach-strength p { font-size:16px; line-height:1.7; margin:0; }
+.approach-list .approach-strength:last-child { grid-column:1/-1; display:flex; align-items:center; gap:23px; min-height:124px; padding:26px 24px; background:#e8e8de; }
+.approach-strength:last-child .strength-icon { flex-shrink:0; margin:0; background:#f7f6ef; }
+.approach-strength:last-child h3 { margin-bottom:5px; }
+@media(max-width:1100px) { .approach{gap:40px}.approach-list .approach-strength{padding:23px 20px;min-height:230px} }
+@media(max-width:800px) { .approach{grid-template-columns:1fr;gap:38px}.approach-list .approach-strength{min-height:210px}.approach .methodology-panel{max-width:none}.approach .approach-introduction{max-width:none} }
+@media(max-width:520px) { .approach .methodology-panel{padding:25px 22px}.methodology-panel .methodology-heading h3{font-size:18px}.methodology-panel>p,.approach .approach-introduction{font-size:16px}.approach-list{grid-template-columns:1fr}.approach-list .approach-strength{display:flex;gap:18px;align-items:flex-start;min-height:0;padding:24px 20px}.approach-strength .strength-icon{flex-shrink:0;margin:0}.approach-strength h3{font-size:18px}.approach-list .approach-strength:last-child{min-height:0;gap:18px;padding:24px 20px;align-items:flex-start}.strengths-intro{font-size:14px;line-height:1.7;letter-spacing:.065em} }
+.approach .approach-strengths>.strengths-intro{font-size:14px;line-height:1.7}

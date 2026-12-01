@@ -21,7 +21,7 @@ export async function deliverEnquiry(data: ContactEnquiry) {
     disableUrlAccess: true,
   });
   const sent = await transporter.sendMail({
-    from: process.env.CONTACT_FROM_EMAIL,
+    from: { name: 'Sanjeev Chopra & Associates', address: process.env.CONTACT_FROM_EMAIL! },
     to: process.env.CONTACT_TO_EMAIL || 'info@advocatesanjeevchopra.com',
     replyTo: data.email,
     subject: `Website consultation request: ${data.practice}`,

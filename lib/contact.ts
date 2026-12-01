@@ -7,6 +7,6 @@ export const contactSchema = z.object({
   email: z.string().trim().email('Please enter a valid email address.').max(254),
   practice: z.enum(practiceNames),
   description: z.string().trim().min(10, 'Please describe your matter in at least 10 characters.').max(5000, 'Please keep your description under 5,000 characters.'),
-  website: z.string().max(200).optional(),
+  contact_reference: z.string().trim().max(200).optional(),
 });
 export type ContactEnquiry = z.infer<typeof contactSchema>;
